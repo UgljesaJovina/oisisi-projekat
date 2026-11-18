@@ -1,0 +1,25 @@
+namespace oisp_console.Models;
+
+public class Kupovina
+{
+    private Posetilac posetilac;
+    private Knjiga knjiga;
+    private DateTime datumKupovine;
+    private float ocena;
+    private string komentar;
+
+    public Posetilac Posetilac { get => posetilac; set => posetilac = value; }
+    public Knjiga Knjiga { get => knjiga; set => knjiga = value; }
+    public DateTime DatumKupovine { get => datumKupovine; set => datumKupovine = value; }
+    public float Ocena { get => ocena; set => ocena = value; }
+    public string Komentar { get => komentar; set => komentar = value; }
+
+    public Kupovina(Posetilac posetilac, Knjiga knjiga, DateTime datumKupovine, float ocena, string komentar)
+    {
+        Posetilac = posetilac;
+        Knjiga = knjiga;
+        DatumKupovine = datumKupovine;
+        Ocena = ocena;
+        Komentar = komentar;
+    }
+}
