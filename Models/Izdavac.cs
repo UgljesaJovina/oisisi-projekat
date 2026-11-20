@@ -1,16 +1,18 @@
+using oisp_console.Attributes;
+
 namespace oisp_console.Models;
 
 public class Izdavac
 {
-    private string sifra;
-    private string naziv;
-    private Autor sef;
-    private List<Autor> autori;
-    private List<Knjiga> knjige;
+    private string? sifra;
+    private string? naziv;
+    private Autor? sef;
+    private List<Autor> autori = [];
+    private List<Knjiga> knjige = [];
 
-    public string Sifra { get => sifra; set => sifra = value; }
-    public string Naziv { get => naziv; set => naziv = value; }
-    public Autor Sef { get => sef; set => sef = value; }
+    [Key] public string? Sifra { get => sifra; set => sifra = value; }
+    public string? Naziv { get => naziv; set => naziv = value; }
+    public Autor? Sef { get => sef; set { if (value?.GodineIskustva >= 5) sef = value; } }
     public List<Autor> Autori { get => autori; set => autori = value; }
     public List<Knjiga> Knjige { get => knjige; set => knjige = value; }
 
@@ -21,5 +23,9 @@ public class Izdavac
         Sef = sef;
         Autori = autori;
         Knjige = knjige;
+    }
+
+    public Izdavac()
+    {
     }
 }
