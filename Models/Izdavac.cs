@@ -10,7 +10,7 @@ public class Izdavac
     private List<Autor> autori = [];
     private List<Knjiga> knjige = [];
 
-    [Key] public string Sifra { get => sifra; set { if (value is not null) sifra = value; } }
+    [Ki] public string Sifra { get => sifra; set { if (value is not null) sifra = value; } }
     public string Naziv { get => naziv; set => naziv = value; }
     public Autor Sef { get => sef; set { if (value?.GodineIskustva >= 5) sef = value; } }
     public List<Autor> Autori { get => autori; set => autori = value; }

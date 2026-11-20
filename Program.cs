@@ -1,31 +1,13 @@
 ﻿using System.Collections;
 using oisp_console.Models;
+using oisp_console.Repositories;
 using oisp_console.Tools;
 
-List<int> _values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-IEnumerable<int> RemoveRange(Func<int, bool> predicate)
-{
-    foreach (var val in _values.ToList())
-    {
-        if (predicate(val))
-        {
-            _values.Remove(val);
-            yield return val;
-        }
-    }
-}
+Adresa a = new("janka", "15", "novi sad", "srb");
 
-Knjiga k = new();
-Autor a = new();
-Adresa add = new("janka", 17, "novi sad", "srbija");
+Posetilac p = new("123", "ugi", "star", DateTime.Now, a, "2130890", "ugi@gmail", 3, StatusPosetioca.P, 8.3, [], []);
 
-k.Autori.Add(a);
-k.Naziv = "Knjiga";
+Knjiga k = new("234", "naziv", "triler", DateTime.Now, 999f, 67, [], null, [p], [p]);
 
-a.Knjige.Add(k);
-a.Ime = "Autor";
-a.BrojLicne = "982376498";
-a.Adresa = add;
-
-Console.WriteLine(ModelSerializer.Serialize(a));
+Kupovina ku = new(p, k, DateTime.Now, 4, "iujsdhfgiuagf");

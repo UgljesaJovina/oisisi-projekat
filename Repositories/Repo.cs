@@ -2,12 +2,15 @@ using System.Data;
 using System.Reflection;
 using oisp_console.Attributes;
 using oisp_console.Interfaces;
+using oisp_console.Models.Keys;
 
 namespace oisp_console.Repositories;
 
-public class Repo<T, TKey> : IRepo<T, TKey> where T : class where TKey : IEquatable<T>, IEquatable<TKey>, new()
+public class Repo<T> : IRepo<T> where T : class
 {
     private List<T> _values = [];
+
+    static PropertyInfo[] keyProperties = [];
 
     public Repo()
     { }
@@ -32,14 +35,19 @@ public class Repo<T, TKey> : IRepo<T, TKey> where T : class where TKey : IEquata
         return newValues.Where(v => Add(v) is not null);
     }
 
-    public virtual bool Exists(TKey key)
+    public virtual bool Exists(ModelKey key)
     {
-        return _values.Any(v => GetKey(v)?.Equals(key) ?? throw new NoNullAllowedException($"Key of {v} is null!"));
+        return _values.Any(v => GetKey(v).Equals(key));
     }
 
-    public virtual T? Get(TKey key)
+    public virtual T? Get()
     {
-        return _values.FirstOrDefault(v => GetKey(v)?.Equals(key) ?? throw new NoNullAllowedException($"Key of {v} is null!"));
+        return _values.FirstOrDefault();
+    }
+
+    public virtual T? Get(ModelKey key)
+    {
+        return _values.FirstOrDefault(v => GetKey(v).Equals(key));
     }
 
     public virtual T? Get(Func<T, bool> predicate)
@@ -57,7 +65,7 @@ public class Repo<T, TKey> : IRepo<T, TKey> where T : class where TKey : IEquata
         return _values.Where(predicate);
     }
 
-    public virtual bool Remove(TKey key)
+    public virtual bool Remove(ModelKey key)
     {
         T? val = _values.FirstOrDefault(v => GetKey(v).Equals(key));
         return val is not null && _values.Remove(val);
@@ -82,33 +90,49 @@ public class Repo<T, TKey> : IRepo<T, TKey> where T : class where TKey : IEquata
         }
     }
 
-    public virtual T? Replace(TKey key, T newValue)
+    public virtual T? Replace(ModelKey key, T newValue)
     {
-        throw new NotImplementedException();
+        T? val = _values.FirstOrDefault(v => GetKey(v).Equals(key));
+        if (val is null) return null;
+
+        var properties = typeof(T).GetProperties().Where(p => p.GetCustomAttribute<KiAttribute>() is null);
+        foreach (var p in properties)
+        {
+            p.SetValue(val, p.GetValue(newValue));
+        }
+
+        return val;
     }
 
     public virtual T? Replace(Func<T, bool> predicate, T newValue)
     {
-        throw new NotImplementedException();
-    }
+        T? val = _values.FirstOrDefault(predicate);
+        if (val is null) return null;
 
-    protected virtual TKey GetKey(T val)
-    {
-        TKey ret = new();
-        foreach (var key_prop in typeof(TKey).GetProperties())
+        var properties = typeof(T).GetProperties().Where(p => p.GetCustomAttribute<KiAttribute>() is null);
+        foreach (var p in properties)
         {
-            ChoAttribute? cho;
-            object? prop_val = null;
-            string key_name = key_prop.Name;
-            if ((cho = key_prop.GetCustomAttribute<ChoAttribute>()) is not null)
-                key_name = cho.OriginalFieldName;
-            
-            prop_val = typeof(T).GetProperties().FirstOrDefault(prop => prop.Name == key_name)?.GetValue(val)
-                    ?? throw new NoNullAllowedException("Cho attribute names a property that doesnt exist, or that property has a null value");
-            
-            key_prop.SetValue(ret, prop_val);
+            p.SetValue(val, p.GetValue(newValue));
         }
 
-        return ret;
+        return val;
+    }
+
+    public virtual ModelKey GetKey(T val)
+    {
+        if (keyProperties.Length == 0)
+        {
+            keyProperties = typeof(T).GetProperties()
+                .Select(p => new { prop=p, kiattr=p.GetCustomAttribute<KiAttribute>() })
+                .Where(o => o.kiattr is not null)
+                .OrderBy(o => o.kiattr!.Order)
+                .Select(o => o.prop)
+                .ToArray();
+
+            if (keyProperties.Length == 0)
+                throw new MissingPrimaryKeyException("There is no keys on this model");
+        }
+
+        return new ModelKey(keyProperties.Select(k => k.GetValue(val)!).ToArray());
     }
 }

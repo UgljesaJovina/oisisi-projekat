@@ -15,7 +15,7 @@ public class Knjiga
     private List<Posetilac> kupci = [];
     private List<Posetilac> wishlisters = [];
 
-    [Key] public string ISBN { get => iSBN; set { if (value is not null) iSBN = value; } }
+    [Ki] public string ISBN { get => iSBN; set { if (value is not null) iSBN = value; } }
     public string Naziv { get => naziv; set => naziv = value; }
     public string Zanr { get => zanr; set => zanr = value; }
     public DateTime GodinaIzdanja { get => godinaIzdanja; set => godinaIzdanja = value; }

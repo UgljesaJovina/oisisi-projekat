@@ -38,7 +38,7 @@ public class Autor
     public Adresa? Adresa { get => adresa; set => adresa = value; }
     public string? BrojTelefona { get => brojTelefona; set => brojTelefona = value; }
     public string? EmailAdresa { get => emailAdresa; set => emailAdresa = value; }
-    [Key] public string BrojLicne { get => brojLicne; set { if (value is not null) brojLicne = value; } }
+    [Ki] public string BrojLicne { get => brojLicne; set { if (value is not null) brojLicne = value; } }
     public int GodineIskustva { get => godineIskustva; set => godineIskustva = value; }
     public List<Knjiga> Knjige { get => knjige; set => knjige = value; }
 }

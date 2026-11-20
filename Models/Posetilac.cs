@@ -17,7 +17,7 @@ public class Posetilac
     private List<Knjiga> kupljeneKnjige = [];
     private List<Knjiga> listaZelja = [];
 
-    [Key] public string BrojClanskeKarte { get => brojClanskeKarte; set { if (value is not null) brojClanskeKarte = value; } }
+    [Ki] public string BrojClanskeKarte { get => brojClanskeKarte; set { if (value is not null) brojClanskeKarte = value; } }
     public string Ime { get => ime; set => ime = value; }
     public string Prezime { get => prezime; set => prezime = value; }
     public DateTime DatumRodjenja { get => datumRodjenja; set => datumRodjenja = value; }

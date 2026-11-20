@@ -74,10 +74,10 @@ public static class ModelSerializer
             {
                 return ((ISerializeable)obj).Serialize();
             }
-            else if (obj.GetType().GetProperties().Any(p => p.GetCustomAttribute<KeyAttribute>() is not null))
+            else if (obj.GetType().GetProperties().Any(p => p.GetCustomAttribute<KiAttribute>() is not null))
             {
                 sb.Append('<');
-                var key_props = obj.GetType().GetProperties().Where(p => p.GetCustomAttribute<KeyAttribute>() is not null);
+                var key_props = obj.GetType().GetProperties().Where(p => p.GetCustomAttribute<KiAttribute>() is not null);
                 sb.AppendJoin(',', key_props.Select(k => k.Name + "=" + SerializeProperty(k.GetValue(obj))));
                 sb.Append('>');
                 return sb.ToString();
