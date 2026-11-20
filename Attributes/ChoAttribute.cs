@@ -1,7 +1,8 @@
 namespace oisp_console.Attributes;
 
 
-// unused... for now :3
-[AttributeUsage(AttributeTargets.Class)]
-public class ChoAttribute : Attribute
-{  }
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+public class ChoAttribute(string originalFieldName) : Attribute
+{
+    public string OriginalFieldName { get; set; } = originalFieldName;
+}

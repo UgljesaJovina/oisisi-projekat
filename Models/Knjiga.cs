@@ -4,25 +4,25 @@ namespace oisp_console.Models;
 
 public class Knjiga
 {
-    private string? iSBN;
-    private string? naziv;
-    private string? zanr;
+    private string iSBN;
+    private string naziv;
+    private string zanr;
     private DateTime godinaIzdanja;
     private float cena;
     private uint brojStrana;
     private List<Autor> autori = [];
-    private Izdavac? izdavac;
+    private Izdavac izdavac;
     private List<Posetilac> kupci = [];
     private List<Posetilac> wishlisters = [];
 
-    [Key] public string? ISBN { get => iSBN; set => iSBN = value; }
-    public string? Naziv { get => naziv; set => naziv = value; }
-    public string? Zanr { get => zanr; set => zanr = value; }
+    [Key] public string ISBN { get => iSBN; set { if (value is not null) iSBN = value; } }
+    public string Naziv { get => naziv; set => naziv = value; }
+    public string Zanr { get => zanr; set => zanr = value; }
     public DateTime GodinaIzdanja { get => godinaIzdanja; set => godinaIzdanja = value; }
     public float Cena { get => cena; set => cena = value; }
     public uint BrojStrana { get => brojStrana; set => brojStrana = value; }
     public List<Autor> Autori { get => autori; set => autori = value; }
-    public Izdavac? Izdavac { get => izdavac; set => izdavac = value; }
+    public Izdavac Izdavac { get => izdavac; set => izdavac = value; }
     public List<Posetilac> Kupci { get => kupci; set => kupci = value; }
     public List<Posetilac> Wishlisters { get => wishlisters; set => wishlisters = value; }
 

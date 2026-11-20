@@ -15,7 +15,7 @@ public static class ModelSerializer
 
         foreach (var p in properties)
         {
-            if (p.GetCustomAttribute<WahAttribute>() != null)
+            if (p.GetCustomAttribute<WahAttribute>() is not null)
                 continue;
             
             sb.Append(new string('\t', indentationLevel + 1));
@@ -36,11 +36,11 @@ public static class ModelSerializer
         {
             return "null";
         }
-        else if (obj.GetType().GetInterface(nameof(ICollection)) != null)
+        else if (obj.GetType().GetInterface(nameof(IEnumerable)) is not null)
         {
             sb.Append("[\n");
             sb.Append(new string('\t', indentationLevel + 1));
-            var collection = (ICollection)obj;
+            var collection = (IEnumerable)obj;
             foreach (var i in collection)
                 sb.Append(SerializeProperty(i, indentationLevel) + ',');
             sb.Remove(sb.Length - 1, 1);
@@ -70,14 +70,14 @@ public static class ModelSerializer
         }
         else if (obj.GetType().IsClass)
         {
-            if (obj.GetType().GetInterface(nameof(ISerializeable)) != null)
+            if (obj.GetType().GetInterface(nameof(ISerializeable)) is not null)
             {
                 return ((ISerializeable)obj).Serialize();
             }
-            else if (obj.GetType().GetProperties().Any(p => p.GetCustomAttribute<KeyAttribute>() != null))
+            else if (obj.GetType().GetProperties().Any(p => p.GetCustomAttribute<KeyAttribute>() is not null))
             {
                 sb.Append('<');
-                var key_props = obj.GetType().GetProperties().Where(p => p.GetCustomAttribute<KeyAttribute>() != null);
+                var key_props = obj.GetType().GetProperties().Where(p => p.GetCustomAttribute<KeyAttribute>() is not null);
                 sb.AppendJoin(',', key_props.Select(k => k.Name + "=" + SerializeProperty(k.GetValue(obj))));
                 sb.Append('>');
                 return sb.ToString();
