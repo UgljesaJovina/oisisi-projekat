@@ -8,10 +8,12 @@ namespace oisp_console.Tools;
 
 public static class ModelSerializer
 {
-    public static string Serialize(object obj, int indentationLevel = 0)
+    public static string Serialize(object? obj, int indentationLevel = 0, bool shouldIndent = true)
     {
+        if (obj is null) return "null";
+        
         var properties = obj.GetType().GetProperties();
-        StringBuilder sb = new("\r" + new string('\t', indentationLevel) + "{\n");
+        StringBuilder sb = new(new string('\t', indentationLevel) + "{\n");
 
         foreach (var p in properties)
         {
@@ -36,6 +38,10 @@ public static class ModelSerializer
         {
             return "null";
         }
+        else if (obj.GetType() == typeof(string))
+        {
+            return obj.ToString()!;
+        }
         else if (obj.GetType().GetInterface(nameof(IEnumerable)) is not null)
         {
             sb.Append("[\n");
@@ -46,10 +52,6 @@ public static class ModelSerializer
             sb.Remove(sb.Length - 1, 1);
             sb.Append("\n" + new string('\t', indentationLevel) + "]");
             return sb.ToString();
-        }
-        else if (obj.GetType() == typeof(string))
-        {
-            return obj.ToString()!;
         }
         else if (obj.GetType().IsEnum)
         {
@@ -84,7 +86,7 @@ public static class ModelSerializer
             }
             else
             {
-                return Serialize(obj, indentationLevel + 1);
+                return Serialize(obj, indentationLevel + 1, false);
             }
         }
         else

@@ -117,6 +117,7 @@ public static class CSVSerializer
         
         var lines = input.Split('\n');
         var stringProps = lines[0].Split(',');
+        if (string.IsNullOrEmpty(lines[0])) return []; 
 
         PropertyInfo[] properties = new PropertyInfo[stringProps.Length];
 
@@ -127,6 +128,8 @@ public static class CSVSerializer
 
         for (int i = 1; i < lines.Length; i++)
         {
+            if (string.IsNullOrEmpty(lines[i])) continue;
+            
             ret.Add(DeserializeObject<T>(lines[i], properties));
         }
 
