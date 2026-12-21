@@ -1,0 +1,108 @@
+﻿<Window x:Class="oisp_ui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:oisp_ui"
+        mc:Ignorable="d"
+        Title="Sajam Knjiga" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- menu -->
+            <RowDefinition Height="Auto"/>
+            <!-- controls -->
+            <RowDefinition Height="*"/>
+            <!-- table -->
+            <RowDefinition Height="Auto"/>
+            <!-- status -->
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" FontSize="16">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New"/>
+                <MenuItem Header="_Save"/>
+                <MenuItem Header="_Open"/>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit"/>
+                <MenuItem Header="_Delete"/>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About"/>
+            </MenuItem>
+        </Menu>
+
+        <DockPanel Grid.Row="1" Background="{x:Static SystemColors.ControlBrush}">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,4">
+                <TextBox x:Name="SearchBox" Width="200" Height="26"
+                         VerticalContentAlignment="Center"/>
+                <Image Source="/Icons/search-solid.png" Margin="4, 0, 0, 0" Width="16" Height="16"/>
+
+            </StackPanel>
+
+            <ToolBar ToolBarTray.IsLocked="True">
+                <Button x:Name="NewButton" ToolTip="New">
+                    <Image Source="/Icons/circle-plus-solid.png" Width="18" Height="18"/>
+                </Button>
+                <Button x:Name="EditButton" ToolTip="Edit">
+                    <Image Source="/Icons/pen-solid.png" Width="18" Height="18"/>
+                </Button>
+                <Button x:Name="DeleteButton" ToolTip="Delete">
+                    <Image Source="/Icons/trash-solid.png" Width="18" Height="18"/>
+                </Button>
+            </ToolBar>
+        </DockPanel>
+
+        <TabControl Grid.Row="2" Margin="10">
+            <TabItem Header="Posetioci" Margin="2,-2,-2,0">
+                <DataGrid x:Name="PosetiociGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          AlternatingRowBackground="#EEE"
+                          GridLinesVisibility="None"
+                          HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Autori">
+                <DataGrid x:Name="AutoriGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          AlternatingRowBackground="#EEE"
+                          GridLinesVisibility="None"
+                          HeadersVisibility="Column">
+                    <DataGrid.Columns></DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Knjige">
+                <DataGrid x:Name="KnjigeGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          AlternatingRowBackground="#EEE"
+                          GridLinesVisibility="None"
+                          HeadersVisibility="Column">
+                    <DataGrid.Columns></DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="3">
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="ClockText" Text="14:30 28.11.2025."/>
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Sajam knjiga - Posetioci"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

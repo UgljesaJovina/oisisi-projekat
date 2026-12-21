@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "oisp_ui", "oisp_ui\oisp_ui.csproj", "{C079245C-63BD-435C-8573-72CABB9ADA16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "oisp_console", "oisp_console\oisp_console.csproj", "{FD5D535E-6646-ED3B-30E0-E39E67E4B976}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C079245C-63BD-435C-8573-72CABB9ADA16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C079245C-63BD-435C-8573-72CABB9ADA16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C079245C-63BD-435C-8573-72CABB9ADA16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C079245C-63BD-435C-8573-72CABB9ADA16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD5D535E-6646-ED3B-30E0-E39E67E4B976}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD5D535E-6646-ED3B-30E0-E39E67E4B976}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD5D535E-6646-ED3B-30E0-E39E67E4B976}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD5D535E-6646-ED3B-30E0-E39E67E4B976}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6BEDE6AC-DA1C-47E9-861B-3D8898C97DB7}
+	EndGlobalSection
+EndGlobal
